@@ -5,1158 +5,138 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
     <title>OPT — Сценарии Shorts / Reels</title>
+    <link rel="stylesheet" href="/opt-theme.css" />
     <style>
-      :root {
-        color-scheme: dark;
-        --bg: #202124;
-        --sidebar: #18191c;
-        --surface: #292b2f;
-        --surface-2: #24262a;
-        --surface-3: #1f2023;
-        --line: #41454c;
-        --line-soft: #35383e;
-        --text: #f4f5f6;
-        --muted: #a5acb6;
-        --muted-2: #747b86;
-        --accent: #e31b2b;
-        --red: #ff5c67;
-        --yellow: #f2c94c;
-        --green: #48d597;
-        --blue: #62a8ff;
-        --sidebar-width: 258px;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      html {
-        scroll-behavior: smooth;
-      }
-
-      body {
-        margin: 0;
-        min-width: 320px;
-        background: var(--bg);
-        color: var(--text);
-        font-family:
-          Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          sans-serif;
-        font-size: 14px;
-        -webkit-font-smoothing: antialiased;
-      }
-
-      button,
-      input {
-        font: inherit;
-      }
-
-      button,
-      label {
-        -webkit-tap-highlight-color: transparent;
-      }
-
-      button {
-        cursor: pointer;
-      }
-
-      button:focus-visible,
-      input:focus-visible,
-      a:focus-visible {
-        outline: 3px solid rgb(227 27 43 / 35%);
-        outline-offset: 2px;
-      }
-
-      .app-shell {
-        display: flex;
-        min-height: 100vh;
-      }
-
-      .app-sidebar {
-        position: fixed;
-        inset: 0 auto 0 0;
-        z-index: 30;
-        display: flex;
-        width: var(--sidebar-width);
-        flex-direction: column;
-        background: var(--sidebar);
-        border-right: 1px solid #24262a;
-      }
-
-      .sidebar-head {
-        padding: 30px 20px 22px;
-      }
-
-      .brand {
-        display: flex;
-        align-items: baseline;
-        gap: 8px;
-        color: var(--text);
-        font-size: 22px;
-        font-weight: 750;
-        letter-spacing: -0.06em;
-        text-decoration: none;
-      }
-
-      .brand-dot {
-        color: var(--accent);
-      }
-
-      .brand-muted {
-        color: #8f949c;
-        font-size: 14px;
-        font-weight: 550;
-        letter-spacing: 0.02em;
-      }
-
-      .sidebar-caption {
-        margin-top: 9px;
-        color: var(--muted);
-        font-size: 11px;
-      }
-
-      .side-nav {
-        display: grid;
-        gap: 2px;
-        padding: 0 11px;
-      }
-
-      .nav-link {
-        display: flex;
-        min-height: 44px;
-        align-items: center;
-        gap: 12px;
-        padding: 0 12px;
-        border-left: 2px solid transparent;
-        color: #c4c9d1;
-        font-weight: 700;
-        text-decoration: none;
-      }
-
-      .nav-link:hover {
-        background: rgb(255 255 255 / 7%);
-      }
-
-      .nav-link.active {
-        border-left-color: var(--accent);
-        background: var(--surface);
-        color: var(--text);
-      }
-
-      .nav-icon {
-        display: grid;
-        width: 20px;
-        height: 20px;
-        place-items: center;
-        color: currentColor;
-      }
-
-      .nav-icon svg {
+      .nav-link svg, .menu-button svg {
         width: 18px;
         height: 18px;
         fill: none;
         stroke: currentColor;
+        stroke-width: 1.65;
         stroke-linecap: round;
         stroke-linejoin: round;
-        stroke-width: 1.8;
       }
-
-      .nav-arrow {
-        margin-left: auto;
-        color: #737982;
-        font-size: 17px;
-      }
-
-      .sidebar-meta {
-        margin: auto 20px 22px;
-        padding-top: 20px;
-        border-top: 1px solid var(--line-soft);
-        color: var(--muted-2);
-        font-size: 11px;
-        line-height: 1.55;
-      }
-
-      .sidebar-meta strong {
-        display: block;
-        margin-bottom: 5px;
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .app-main {
-        width: calc(100% - var(--sidebar-width));
-        margin-left: var(--sidebar-width);
-      }
-
-      .topbar {
-        position: sticky;
-        top: 0;
-        z-index: 20;
-        display: flex;
-        min-height: 62px;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 40px;
-        border-bottom: 1px solid var(--line-soft);
-        background: rgb(32 33 36 / 92%);
-        backdrop-filter: blur(14px);
-      }
-
-      .breadcrumb {
-        display: flex;
-        align-items: center;
-        gap: 9px;
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 650;
-      }
-
-      .breadcrumb b {
-        color: var(--text);
-      }
-
-      .mobile-menu {
-        display: none;
-        width: 38px;
-        height: 38px;
-        place-items: center;
-        border: 1px solid var(--line);
-        background: var(--surface);
-        color: var(--text);
-      }
-
-      .top-count {
-        color: var(--muted);
-        font-size: 12px;
-      }
-
-      .content {
-        width: min(1220px, 100%);
-        margin: 0 auto;
-        padding: 46px 40px 80px;
-      }
-
       .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 330px;
-        gap: 34px;
+        grid-template-columns: minmax(0, 1fr) minmax(245px, 320px);
         align-items: end;
+        gap: 24px;
         margin-bottom: 30px;
       }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 13px;
-        color: var(--red);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-      }
-
-      .eyebrow::before {
-        width: 18px;
-        height: 2px;
-        background: var(--accent);
-        content: "";
-      }
-
-      h1 {
-        max-width: 760px;
-        margin: 0;
-        font-size: clamp(36px, 5vw, 64px);
-        font-weight: 760;
-        letter-spacing: -0.055em;
-        line-height: 0.98;
-      }
-
-      .hero-copy {
-        max-width: 680px;
-        margin: 18px 0 0;
-        color: var(--muted);
-        font-size: 15px;
-        line-height: 1.6;
-      }
-
-      .progress-card {
-        padding: 20px;
-        border: 1px solid var(--line);
-        background: var(--surface);
-      }
-
-      .progress-top,
-      .progress-stats {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        gap: 14px;
-      }
-
-      .progress-top span {
-        color: var(--muted);
-        font-size: 11px;
+      .hero .eyebrow { margin: 0 0 12px; }
+      .hero-copy { margin: 12px 0 0; color: var(--muted); }
+      .progress-card { padding: 18px; border: 1px solid var(--dark-line); }
+      .progress-top, .progress-stats { display: flex; justify-content: space-between; gap: 6px 12px; flex-wrap: wrap; }
+      .progress-top { align-items: center; }
+      .progress-top strong { font-size: 1.35rem; font-weight: 550; color: var(--accent); }
+      .progress-track { height: 4px; background: var(--dark-line); margin: 10px 0; }
+      .progress-fill { width: 0; height: 100%; background: var(--accent); }
+      .progress-stats, .result-line { color: var(--muted); font-size: .875rem; }
+      .toolbar, .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+      .toolbar { padding: 18px 0; border-top: 1px solid var(--dark-line); border-bottom: 1px solid var(--dark-line); }
+      .toolbar .secondary-button { border-color: var(--dark-line); }
+      .filters button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--ink); }
+      .search { flex: 1 1 190px; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--dark-line); background: var(--sidebar); color: var(--text); }
+      .search::placeholder { color: var(--muted); }
+      .result-line { margin: 14px 0 12px; }
+      .cards { display: grid; gap: 18px; }
+      .script-card[hidden] { display: none; }
+      .script-card.is-complete { border-top: 3px solid #6f9476; }
+      .card-head, .card-actions { padding: clamp(14px, 2.4vw, 26px); }
+      .card-meta, .card-body h3 {
+        margin: 0 0 6px;
+        color: var(--ink-muted);
+        font-size: .75rem;
         font-weight: 750;
-        letter-spacing: 0.08em;
+        letter-spacing: .09em;
         text-transform: uppercase;
       }
-
-      .progress-top strong {
-        font-size: 26px;
-        letter-spacing: -0.04em;
-      }
-
-      .progress-track {
-        height: 6px;
-        margin: 16px 0 13px;
-        overflow: hidden;
-        background: #151619;
-      }
-
-      .progress-fill {
-        width: 0;
-        height: 100%;
-        background: var(--accent);
-        transition: width 220ms ease;
-      }
-
-      .progress-stats {
-        color: var(--muted);
-        font-size: 11px;
-      }
-
-      .progress-stats b {
-        color: var(--text);
-        font-weight: 650;
-      }
-
-      .toolbar {
-        position: sticky;
-        top: 62px;
-        z-index: 15;
-        display: grid;
-        grid-template-columns: minmax(230px, 1fr) minmax(0, auto);
-        gap: 14px;
-        margin: 0 -1px 28px;
-        padding: 14px 1px;
-        background: rgb(32 33 36 / 94%);
-        backdrop-filter: blur(14px);
-      }
-
-      .search-wrap {
-        position: relative;
-      }
-
-      .search-icon {
-        position: absolute;
-        top: 50%;
-        left: 14px;
-        width: 18px;
-        height: 18px;
-        transform: translateY(-50%);
-        fill: none;
-        stroke: var(--muted);
-        stroke-linecap: round;
-        stroke-width: 1.8;
-        pointer-events: none;
-      }
-
-      .search {
-        width: 100%;
-        height: 44px;
-        padding: 0 14px 0 42px;
-        border: 1px solid var(--line);
-        border-radius: 0;
-        background: var(--surface-3);
-        color: var(--text);
-      }
-
-      .search::placeholder {
-        color: #747b86;
-      }
-
-      .filters {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: flex-end;
-        gap: 6px;
-      }
-
-      .filter-button {
-        min-height: 44px;
-        padding: 0 13px;
-        border: 1px solid var(--line);
-        border-radius: 0;
-        background: var(--surface-3);
-        color: var(--muted);
-        font-size: 12px;
-        font-weight: 700;
-      }
-
-      .filter-button:hover,
-      .filter-button.active {
-        border-color: #626771;
-        background: var(--surface);
-        color: var(--text);
-      }
-
-      .filter-button.active {
-        box-shadow: inset 0 -2px var(--accent);
-      }
-
-      .result-line {
-        display: flex;
-        justify-content: space-between;
-        margin-bottom: 12px;
-        color: var(--muted);
-        font-size: 11px;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
-      }
-
-      .cards {
-        display: grid;
-        gap: 18px;
-      }
-
-      .script-card {
-        border: 1px solid var(--line);
-        background: var(--surface);
-        transition:
-          border-color 160ms ease,
-          background 160ms ease;
-      }
-
-      .script-card:hover {
-        border-color: #555b64;
-      }
-
-      .script-card.is-complete {
-        border-color: rgb(72 213 151 / 44%);
-      }
-
-      .script-card[hidden] {
-        display: none;
-      }
-
-      .card-head {
-        display: grid;
-        grid-template-columns: auto minmax(0, 1fr) auto;
-        gap: 16px;
-        align-items: start;
-        padding: 22px 22px 18px;
-        border-bottom: 1px solid var(--line-soft);
-      }
-
-      .script-number {
-        display: grid;
-        width: 42px;
-        height: 42px;
-        place-items: center;
-        border: 1px solid var(--line);
-        background: var(--surface-3);
-        color: var(--muted);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 12px;
-      }
-
-      .card-title-wrap {
-        min-width: 0;
-      }
-
-      .block-tag {
-        display: block;
-        margin: 1px 0 6px;
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .card-title {
-        margin: 0;
-        font-size: clamp(19px, 2.3vw, 25px);
-        letter-spacing: -0.025em;
-        line-height: 1.17;
-      }
-
-      .card-actions {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-
-      .status-check {
-        display: flex;
-        min-height: 38px;
-        align-items: center;
-        gap: 8px;
-        padding: 0 11px;
-        border: 1px solid var(--line);
-        background: var(--surface-3);
-        color: var(--muted);
-        cursor: pointer;
-        font-size: 11px;
-        font-weight: 700;
-        white-space: nowrap;
-      }
-
-      .status-check:has(input:checked) {
-        border-color: rgb(72 213 151 / 48%);
-        background: rgb(72 213 151 / 8%);
-        color: #9ee8c6;
-      }
-
-      .status-check input {
-        width: 15px;
-        height: 15px;
-        margin: 0;
-        accent-color: #42c98c;
-      }
-
-      .teleprompter-button {
-        display: inline-flex;
-        min-height: 38px;
-        align-items: center;
-        gap: 8px;
-        padding: 0 12px;
-        border: 1px solid #5a5f68;
-        background: transparent;
-        color: var(--text);
-        font-size: 11px;
-        font-weight: 750;
-        white-space: nowrap;
-      }
-
-      .teleprompter-button:hover {
-        border-color: var(--text);
-        background: rgb(255 255 255 / 5%);
-      }
-
-      .play-icon {
-        color: var(--red);
-        font-size: 12px;
-      }
-
-      .script-segments {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 1px;
-        background: var(--line-soft);
-      }
-
-      .segment {
-        position: relative;
-        min-height: 0;
-        padding: 20px 22px 22px;
-        background: var(--surface-2);
-      }
-
-      .segment::before {
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 3px;
-        background: var(--segment-color);
-        content: "";
-      }
-
-      .segment-label {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 11px;
-        color: var(--segment-color);
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-      }
-
-      .segment p {
-        margin: 0;
-        color: #e6e8eb;
-        font-size: 16px;
-        line-height: 1.58;
-      }
-
-      .segment-hook {
-        --segment-color: var(--red);
-      }
-
-      .segment-pain {
-        --segment-color: var(--yellow);
-      }
-
-      .segment-solution {
-        --segment-color: var(--green);
-      }
-
-      .segment-cta {
-        --segment-color: var(--blue);
-      }
-
-      .visual-notes {
-        display: grid;
-        grid-template-columns: 210px minmax(0, 1fr);
-        gap: 20px;
-        padding: 19px 22px 21px;
-        background: #222428;
-      }
-
-      .visual-notes h3 {
-        margin: 0;
-        color: var(--text);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.07em;
-        line-height: 1.45;
-        text-transform: uppercase;
-      }
-
-      .visual-notes h3 span {
-        display: block;
-        margin-top: 4px;
-        color: var(--muted);
-        font-size: 10px;
-        font-weight: 550;
-        letter-spacing: 0;
-        text-transform: none;
-      }
-
-      .visual-notes ul {
-        display: grid;
-        gap: 7px;
-        margin: 0;
-        padding: 0;
-        list-style: none;
-      }
-
-      .visual-notes li {
-        position: relative;
-        padding-left: 16px;
-        color: #bfc4cb;
-        font-size: 12px;
-        line-height: 1.5;
-      }
-
-      .visual-notes li::before {
-        position: absolute;
-        top: 0.65em;
-        left: 0;
-        width: 5px;
-        height: 5px;
-        background: #6c727c;
-        content: "";
-      }
-
-      .notes-empty {
-        margin: 0;
-        color: var(--muted);
-        font-size: 13px;
-        line-height: 1.5;
-      }
-
-      .empty-state {
-        display: none;
-        padding: 70px 24px;
-        border: 1px dashed var(--line);
-        color: var(--muted);
-        text-align: center;
-      }
-
-      .empty-state.visible {
-        display: block;
-      }
-
-      .teleprompter {
-        position: fixed;
-        inset: 0;
-        z-index: 100;
-        display: none;
-        grid-template-rows: auto minmax(0, 1fr);
-        background: #000;
-        color: #fff;
-      }
-
-      .teleprompter.open {
-        display: grid;
-      }
-
-      .prompt-controls {
-        display: flex;
-        min-height: 70px;
-        align-items: center;
-        gap: 12px;
-        padding: 12px 22px;
-        border-bottom: 1px solid #222;
-        background: #080808;
-      }
-
-      .prompt-title {
-        min-width: 0;
-        margin-right: auto;
-      }
-
-      .prompt-title small {
-        display: block;
-        margin-bottom: 3px;
-        color: #7f7f7f;
-        font-size: 10px;
-        font-weight: 800;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-      }
-
-      .prompt-title strong {
-        display: block;
-        max-width: 430px;
-        overflow: hidden;
-        font-size: 14px;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-      }
-
-      .speed-control {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        color: #aaa;
-        font-size: 11px;
-        font-weight: 700;
-      }
-
-      .speed-control input {
-        width: 140px;
-        accent-color: var(--accent);
-      }
-
-      .prompt-button {
-        min-height: 38px;
-        padding: 0 14px;
-        border: 1px solid #3d3d3d;
-        background: #111;
-        color: #fff;
-        font-size: 12px;
-        font-weight: 750;
-      }
-
-      .prompt-button.primary {
-        min-width: 88px;
-        border-color: var(--accent);
-        background: var(--accent);
-      }
-
-      .prompt-close {
-        display: grid;
-        width: 38px;
-        height: 38px;
-        place-items: center;
-        border: 1px solid #3d3d3d;
-        background: #111;
-        color: #fff;
-        font-size: 22px;
-      }
-
-      .prompt-stage {
-        overflow-y: auto;
-        overscroll-behavior: contain;
-        scroll-behavior: auto;
-        scrollbar-color: #3a3a3a #000;
-      }
-
-      .prompt-text {
-        width: min(1120px, 88vw);
-        min-height: calc(100vh - 70px);
-        margin: 0 auto;
-        padding: 24vh 0 55vh;
-        font-size: clamp(38px, 5.6vw, 82px);
-        font-weight: 650;
-        letter-spacing: -0.035em;
-        line-height: 1.28;
-        text-align: center;
-      }
-
-      .prompt-text p {
-        margin: 0 0 1.4em;
-      }
-
-      .mobile-overlay {
-        display: none;
-      }
-
-      @media (max-width: 1120px) {
-        .toolbar {
-          grid-template-columns: 1fr;
-        }
-
-        .filters {
-          justify-content: flex-start;
-        }
-
-        .card-head {
-          grid-template-columns: auto minmax(0, 1fr);
-        }
-
-        .card-actions {
-          grid-column: 1 / -1;
-          padding-left: 58px;
-        }
-      }
-
-      @media (max-width: 880px) {
-        :root {
-          --sidebar-width: 250px;
-        }
-
-        .app-sidebar {
-          transform: translateX(-101%);
-          transition: transform 180ms ease;
-        }
-
-        .app-sidebar.open {
-          transform: translateX(0);
-        }
-
-        .app-main {
-          width: 100%;
-          margin-left: 0;
-        }
-
-        .mobile-menu {
-          display: grid;
-        }
-
-        .mobile-overlay.open {
-          position: fixed;
-          inset: 0;
-          z-index: 25;
-          display: block;
-          border: 0;
-          background: rgb(0 0 0 / 55%);
-        }
-
-        .topbar {
-          padding: 0 20px;
-        }
-
-        .breadcrumb {
-          margin-right: auto;
-          margin-left: 12px;
-        }
-
-        .content {
-          padding: 34px 20px 60px;
-        }
-
-        .hero {
-          grid-template-columns: 1fr;
-        }
-
-        .progress-card {
-          max-width: none;
-        }
-
-        .prompt-controls {
-          flex-wrap: wrap;
-          padding: 10px 12px;
-        }
-
-        .prompt-title {
-          width: calc(100% - 52px);
-          order: -2;
-        }
-
-        .prompt-close {
-          order: -1;
-        }
-      }
-
-      @media (max-width: 680px) {
-        h1 {
-          font-size: 40px;
-        }
-
-        .toolbar {
-          position: static;
-        }
-
-        .filters {
-          flex-wrap: nowrap;
-          padding-bottom: 5px;
-          overflow-x: auto;
-        }
-
-        .filter-button {
-          flex: none;
-        }
-
-        .card-head {
-          grid-template-columns: auto minmax(0, 1fr);
-          padding: 18px;
-        }
-
-        .card-actions {
-          display: grid;
-          grid-template-columns: 1fr 1fr;
-          padding-left: 0;
-        }
-
-        .teleprompter-button {
-          grid-column: 1 / -1;
-          justify-content: center;
-        }
-
-        .status-check {
-          justify-content: center;
-        }
-
-        .script-segments {
-          grid-template-columns: 1fr;
-        }
-
-        .segment {
-          min-height: 0;
-          padding: 18px;
-        }
-
-        .visual-notes {
-          grid-template-columns: 1fr;
-          gap: 12px;
-          padding: 18px;
-        }
-
-        .top-count {
-          display: none;
-        }
-
-        .speed-control {
-          width: 100%;
-        }
-
-        .speed-control input {
-          flex: 1;
-          width: auto;
-        }
-      }
-
+      .card-title { margin: 0; font-size: clamp(1.45rem, 3vw, 2.15rem); line-height: 1.1; letter-spacing: -.042em; font-weight: 600; }
+      .card-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); border-block: 1px solid var(--line); }
+      .card-body section { padding: clamp(14px, 2.4vw, 26px); }
+      .card-body p { margin: 0; line-height: 1.6; }
+      .production-notes { background: var(--surface-soft); border-left: 1px solid var(--line); }
+      .production-notes p { margin-bottom: 14px; }
+      .episode-links { display: flex; flex-wrap: wrap; gap: 6px 12px; margin: 0; padding: 0; list-style: none; }
+      .episode-links a { color: var(--ink); font-size: .9rem; font-weight: 650; text-underline-offset: .21em; overflow-wrap: anywhere; }
+      .episode-links a:hover { color: #44674c; }
+      .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+      .status-check { display: inline-flex; gap: 6px; align-items: center; min-height: 38px; font-size: .9rem; cursor: pointer; }
+      .status-check input { width: 16px; height: 16px; accent-color: var(--ink); }
+      .teleprompter-button { margin-left: auto; }
+      .empty-state { display: none; color: var(--muted); }
+      .empty-state.visible { display: block; }
+      .teleprompter { position: fixed; inset: 0; z-index: 100; display: none; grid-template-rows: auto minmax(0, 1fr); background: #000; color: var(--text); }
+      .teleprompter.open { display: grid; }
+      .prompt-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 12px var(--gutter); background: var(--sidebar); border-bottom: 1px solid var(--dark-line); }
+      .prompt-title { flex: 1 1 200px; min-width: 0; overflow-wrap: anywhere; }
+      .prompt-title small { display: block; color: var(--muted); }
+      .speed-control { display: flex; align-items: center; gap: 6px; font-size: .875rem; }
+      .speed-control input { width: clamp(68px, 10vw, 136px); accent-color: var(--accent); }
+      .prompt-stage { overflow-y: auto; overscroll-behavior: contain; }
+      .prompt-text { width: min(1050px, 88vw); margin: 0 auto; padding: 22vh 0 55vh; font-size: clamp(2rem, 5.6vw, 5rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.2; text-align: center; }
+      @media (max-width: 720px) {
+        .hero, .card-body { grid-template-columns: minmax(0, 1fr); }
+        .search { flex-basis: 100%; }
+        .production-notes { border-left: 0; border-top: 1px solid var(--line); }
+        .teleprompter-button { margin-left: 0; }
+      }
+      @page { size: A4; margin: 12mm; }
       @media print {
-        @page {
-          size: A4 portrait;
-          margin: 8mm;
-        }
-
-        :root {
-          color-scheme: light;
-        }
-
-        html,
-        body {
-          background: #fff;
-          color: #111;
-          font-size: 8pt;
-        }
-
-        .app-sidebar,
-        .topbar,
-        .hero,
-        .toolbar,
-        .result-line,
-        .empty-state,
-        .teleprompter.teleprompter,
-        .mobile-overlay.mobile-overlay,
-        .card-actions {
-          display: none;
-        }
-
-        .app-main,
-        .content {
-          width: 100%;
-          max-width: none;
-          margin: 0;
-          padding: 0;
-        }
-
-        .cards {
-          display: block;
-        }
-
-        .script-card.script-card,
-        .script-card[hidden] {
-          display: block;
-          height: 132mm;
-          margin: 0 0 5mm;
-          overflow: hidden;
-          break-inside: avoid;
-          border: 0.3mm solid #bfc3c8;
-          background: #fff;
-          color: #111;
-        }
-
-        .script-card:nth-child(2n) {
-          margin-bottom: 0;
-          break-after: page;
-        }
-
-        .card-head {
-          display: grid;
-          grid-template-columns: auto 1fr;
-          gap: 3mm;
-          padding: 4mm;
-          border-bottom: 0.25mm solid #d9dcdf;
-        }
-
-        .script-number {
-          width: 9mm;
-          height: 9mm;
-          border: 0.25mm solid #bfc3c8;
-          background: #f3f4f5;
-          color: #333;
-          font-size: 7.5pt;
-        }
-
-        .block-tag {
-          margin: 0 0 1mm;
-          color: #555;
-          font-size: 6.5pt;
-        }
-
-        .card-title {
-          color: #111;
-          font-size: 13pt;
-          line-height: 1.12;
-        }
-
-        .script-segments {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 0;
-          background: #d9dcdf;
-        }
-
-        .segment {
-          min-height: 0;
-          padding: 3.2mm 3.5mm;
-          background: #fff;
-        }
-
-        .segment::before {
-          width: 0.8mm;
-          print-color-adjust: exact;
-          -webkit-print-color-adjust: exact;
-        }
-
-        .segment-label {
-          margin-bottom: 1.5mm;
-          font-size: 6.4pt;
-        }
-
-        .segment p {
-          color: #151515;
-          font-size: 7.5pt;
-          line-height: 1.27;
-        }
-
-        .visual-notes {
-          display: grid;
-          grid-template-columns: 34mm 1fr;
-          gap: 4mm;
-          padding: 3.5mm 4mm;
-          background: #f1f2f3;
-          print-color-adjust: exact;
-          -webkit-print-color-adjust: exact;
-        }
-
-        .visual-notes h3 {
-          color: #111;
-          font-size: 6.8pt;
-        }
-
-        .visual-notes h3 span {
-          color: #555;
-          font-size: 6.2pt;
-        }
-
-        .visual-notes ul {
-          gap: 1mm;
-        }
-
-        .visual-notes li {
-          color: #333;
-          font-size: 6.8pt;
-          line-height: 1.25;
-        }
-
-        .notes-empty {
-          color: #555;
-          font-size: 6.8pt;
-        }
+        :root { color-scheme: light; }
+        body, .panel, .production-notes { background: #fff; color: #111; }
+        .sidebar, .sidebar.sidebar-open, .topbar, .hero, .toolbar, .result-line, .empty-state,
+        .empty-state.visible, .card-actions, .teleprompter, .teleprompter.open, .mobile-overlay.open { display: none; }
+        .app-shell, .workspace, .content, .cards { display: block; min-height: 0; margin: 0; padding: 0; }
+        .script-card, .script-card[hidden] { display: block; break-inside: avoid; margin: 0 0 6mm; }
+        .script-card:nth-child(2n):not(:last-child) { break-after: page; }
+        .card-head, .card-body section { padding: 4mm; }
+        .card-body { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); border-bottom: 0; font-size: 10pt; }
+        .production-notes { border-top: 0; border-left: 1px solid var(--line); }
+        .card-title { font-size: 17pt; }
+        .episode-links a { font-size: 9pt; }
       }
     </style>
   </head>
   <body>
-    <div class="app-shell">
-      <aside class="app-sidebar" id="sidebar">
-        <div class="sidebar-head">
-          <a class="brand" href="/">
-            <span>OPT<span class="brand-dot">.</span></span>
-            <span class="brand-muted">/ STUDIO</span>
-          </a>
-          <div class="sidebar-caption">Контент и видеопродакшен</div>
+    <div class="app-shell" id="appShell">
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-top">
+          <a class="brand" href="/">OPT<span>.</span></a>
+          <button type="button" id="closeMenu" class="icon-button mobile-close" aria-label="Закрыть меню">×</button>
         </div>
         <nav class="side-nav" aria-label="Навигация OPT">
           <a class="nav-link" href="/">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7"></rect>
-                <rect x="14" y="3" width="7" height="7"></rect>
-                <rect x="3" y="14" width="7" height="7"></rect>
-                <rect x="14" y="14" width="7" height="7"></rect>
-              </svg>
-            </span>
-            <span>Обзор</span>
-            <span class="nav-arrow">›</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+            Обзор
           </a>
-          <a class="nav-link active" href="/scripts/" aria-current="page">
-            <span class="nav-icon">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"></path>
-                <path d="m4 8 3-5m3 5 3-5m3 5 3-5"></path>
-                <path d="M4 13h16"></path>
-              </svg>
-            </span>
-            <span>Сценарии</span>
-            <span class="nav-arrow">›</span>
+          <a class="nav-link" href="/?tab=notes">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3M2 7h4M2 11h4m-4 4h4m12.4-3.4a2 2 0 0 1 2.8 2.8L16 19.6l-4 1 1-4Z"/></svg>
+            Мои заметки
+          </a>
+          <a class="nav-link" href="/scripts/" aria-current="page">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/><path d="m4 8 3-5m3 5 3-5m3 5 3-5M4 13h16"/></svg>
+            Сценарии
           </a>
         </nav>
-        <div class="sidebar-meta">
-          <strong>5 сценариев · 4 блока</strong>
-          От идеи до готового монтажа. Статусы сохраняются на этом устройстве.
-        </div>
       </aside>
 
       <button class="mobile-overlay" id="mobileOverlay" type="button" aria-label="Закрыть меню"></button>
 
-      <main class="app-main">
+      <div class="workspace">
         <header class="topbar">
-          <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Открыть меню">☰</button>
-          <div class="breadcrumb">
-            <b>OPT</b><span>›</span><span>Контент</span><span>›</span><b>Сценарии</b>
-          </div>
-          <span class="top-count" id="topCount">5 сценариев</span>
+          <button class="icon-button menu-button" id="mobileMenu" type="button" aria-label="Открыть меню" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <span class="breadcrumb">OPT / Сценарии</span>
         </header>
 
-        <div class="content">
+        <main class="content">
           <section class="hero">
             <div>
-              <span class="eyebrow">Shorts / Reels production</span>
-              <h1>Сценарии, готовые к съёмке</h1>
-              <p class="hero-copy">
-                Реплики и таймкоды в одном месте. Отмечай прогресс,
-                запускай телесуфлёр и печатай подборку в PDF.
-              </p>
+              <p class="eyebrow">Reels / Shorts · 25–35 сек.</p>
+              <h1 class="page-title">Сценарии</h1>
+              <p class="hero-copy">Запись экрана и голос</p>
             </div>
             <section class="progress-card" aria-label="Прогресс производства">
               <div class="progress-top">
@@ -1174,39 +154,20 @@
           </section>
 
           <section class="toolbar" aria-label="Фильтры сценариев">
-            <div class="search-wrap">
-              <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-                <circle cx="11" cy="11" r="7"></circle>
-                <path d="m20 20-4-4"></path>
-              </svg>
-              <input
-                class="search"
-                id="searchInput"
-                type="search"
-                placeholder="Поиск: АУСН, Wildberries, 115-ФЗ..."
-                autocomplete="off"
-              />
-            </div>
+            <input class="search" id="searchInput" type="search" aria-label="Поиск по выпускам" placeholder="Поиск по выпускам" autocomplete="off" />
             <div class="filters" id="filters">
-              <button class="filter-button active" type="button" data-filter="Все">Все</button>
-              <button class="filter-button" type="button" data-filter="Налоги и режимы">Налоги</button>
-              <button class="filter-button" type="button" data-filter="Маркетплейсы">Маркетплейсы</button>
-              <button class="filter-button" type="button" data-filter="115-ФЗ и банки">115-ФЗ</button>
-              <button class="filter-button" type="button" data-filter="Запуск и платежи">Запуск и платежи</button>
+              <button class="secondary-button" type="button" data-filter="Все" aria-pressed="true">Все</button>
+              <button class="secondary-button" type="button" data-filter="Сайты" aria-pressed="false">Сайты</button>
+              <button class="secondary-button" type="button" data-filter="Игры" aria-pressed="false">Игры</button>
             </div>
+            <button class="secondary-button" type="button" id="printButton">Печать / PDF</button>
           </section>
 
-          <div class="result-line">
-            <span id="resultCount">Показано 5 из 5</span>
-            <span>Cmd / Ctrl + P · PDF</span>
-          </div>
-
-          <section class="cards" id="cards" aria-live="polite"></section>
-          <div class="empty-state" id="emptyState">
-            Ничего не найдено. Попробуй другое ключевое слово или сбрось фильтр.
-          </div>
-        </div>
-      </main>
+          <p class="result-line" id="resultCount" aria-live="polite">Показано 5 из 5</p>
+          <section class="cards" id="cards" aria-label="Выпуски"></section>
+          <p class="empty-state" id="emptyState">Ничего не найдено.</p>
+        </main>
+      </div>
     </div>
 
     <section class="teleprompter" id="teleprompter" aria-modal="true" role="dialog" aria-label="Режим телесуфлёра">
@@ -1220,9 +181,9 @@
           <input id="speedRange" type="range" min="8" max="90" value="30" step="1" />
           <span id="speedValue">30</span>
         </label>
-        <button class="prompt-button primary" id="playPause" type="button">Старт</button>
-        <button class="prompt-button" id="restartPrompt" type="button">С начала</button>
-        <button class="prompt-close" id="closePrompt" type="button" aria-label="Закрыть телесуфлёр">×</button>
+        <button class="primary-button" id="playPause" type="button">Старт</button>
+        <button class="secondary-button" id="restartPrompt" type="button">С начала</button>
+        <button class="icon-button" id="closePrompt" type="button" aria-label="Закрыть телесуфлёр">×</button>
       </div>
       <div class="prompt-stage" id="promptStage">
         <div class="prompt-text" id="promptText"></div>
@@ -1232,62 +193,116 @@
     <script>
       const scripts = [
         {
-          "id": 1,
-          "blockName": "115-ФЗ и банки",
-          "title": "Заблокировали карту за подработку",
-          "hook": "Принял 50 тысяч на личную карту за халтуру — и банк её заморозил. Знакомо?",
-          "pain": "Сейчас банки отслеживают регулярные переводы от разных людей на автомате. Ты просто сделал сайт, испек торт или продал товар, а для алгоритма банка это подозрительная схема по 115-ФЗ. Карту блокируют, деньги зависают, и ты бегаешь с объяснительными. В 2026 году проще за 10 минут легализоваться и открыть бесплатный счет для бизнеса, чем потом вытаскивать свои же деньги из блока.",
-          "solution": "",
-          "cta": "Я собрал короткую шпаргалку: как принимать оплаты легально, не попасть под 115-ФЗ и где сейчас дают счет за 0 рублей. Забирай бесплатно в боте по ссылке в шапке профиля.",
-          "visualNotes": []
+          "id": "browser-series-boredom",
+          "category": "Сайты",
+          "title": "Три сайта, если вам скучно",
+          "voiceover": "Вот вам три сайта, если вам скучно. На The Deep Sea листаете вниз и смотрите, кто живёт на разных глубинах. На WindowSwap открываете случайное окно где-нибудь в мире. А в Slow Roads можно просто сесть за руль и ехать куда глаза глядят.",
+          "shots": "Погружение скроллом → два разных окна → поворот на дороге.",
+          "links": [
+            [
+              "The Deep Sea",
+              "https://neal.fun/deep-sea/"
+            ],
+            [
+              "WindowSwap",
+              "https://www.window-swap.com/"
+            ],
+            [
+              "Slow Roads",
+              "https://slowroads.io/"
+            ]
+          ]
         },
         {
-          "id": 2,
-          "blockName": "Налоги и режимы",
-          "title": "В найме ты платишь налогов БОЛЬШЕ, чем бизнесмен",
-          "hook": "Если ты работаешь в найме за 100 тысяч, государство забирает с твоей зарплаты почти половину. И ты об этом даже не догадываешься.",
-          "pain": "Смотри математику: чтобы ты получил на руки 100 тысяч, твой работодатель отдает за тебя 13% НДФЛ и еще 30% страховых взносов. Итого он тратит на тебя около 149 тысяч! Почти 50 тысяч каждый месяц улетают мимо твоего кармана. А на ИП со спецрежимом АУСН ты платишь 8% и ноль рублей фиксированных взносов за себя. Никаких деклараций сдавать не нужно. С тех же 149 тысяч у тебя на руках остается 137 тысяч.",
-          "solution": "",
-          "cta": "Хочешь прикинуть, сколько сэкономишь, если начнешь работать на себя? В моем боте есть бесплатный калькулятор налогов — просто вбей свой доход и посмотри цифры. Ссылка в шапке.",
-          "visualNotes": []
+          "id": "browser-series-classic-games",
+          "category": "Игры",
+          "title": "Три легендарные игры прямо в браузере",
+          "voiceover": "Вот три легендарные игры прямо в браузере. В Minecraft Classic всего 32 блока, как в ранней версии 2009 года. В PAC-MAN от Google лабиринт сделан из букв Google. А вот обычный Tetris: открыл и играешь.",
+          "shots": "Поставить блок → съесть линию точек → закрыть ряд.",
+          "links": [
+            [
+              "Minecraft Classic",
+              "https://classic.minecraft.net/"
+            ],
+            [
+              "PAC-MAN от Google",
+              "https://doodles.google/doodle/30th-anniversary-of-pac-man/"
+            ],
+            [
+              "Tetris",
+              "https://play.tetris.com/"
+            ]
+          ]
         },
         {
-          "id": 3,
-          "blockName": "Налоги и режимы",
-          "title": "Почему люди боятся открывать ИП",
-          "hook": "«Откроешь ИП — даже рубля не заработаешь, а уже должен государству 57 тысяч!» — слышали эту страшилку?",
-          "pain": "Это правда, но только для обычной УСН — там за 2026 год действительно нужно платить 57 390 рублей фиксированных взносов, даже если у тебя ноль продаж. Но многие не знают про спецрежим АУСН. Там фиксированные взносы ИП за себя вообще не платятся: заработал ноль — заплатил ноль. Заработал миллион — с тебя списали 8%, и даже декларацию подавать не надо. А открыть ИП электронно через банк сейчас можно без госпошлины.",
-          "solution": "",
-          "cta": "Единственный нюанс — счета на АУСН можно держать только в уполномоченных банках. Список этих банков и пошаговую шпаргалку я оставил в боте. Ссылка в профиле.",
-          "visualNotes": []
+          "id": "browser-series-image-tools",
+          "category": "Сайты",
+          "title": "Три полезных сайта для работы с картинками",
+          "voiceover": "Вот три сайта, если нужно быстро поработать с картинками. Squoosh уменьшает вес файла и показывает разницу до и после. Photopea открывает PSD со слоями прямо в браузере. А Ezgif превращает кусок видео в гифку. Я сам делаю сайты. Мои работы есть в профиле.",
+          "shots": "Вес файла до и после → выключить слой → включить готовую гифку.",
+          "links": [
+            [
+              "Squoosh",
+              "https://squoosh.app/"
+            ],
+            [
+              "Photopea",
+              "https://www.photopea.com/"
+            ],
+            [
+              "Ezgif",
+              "https://ezgif.com/video-to-gif"
+            ]
+          ]
         },
         {
-          "id": 4,
-          "blockName": "Запуск и платежи",
-          "title": "3 ошибки, из-за которых новички теряют деньги еще ДО старта",
-          "hook": "90% людей, которые решают открыть своё дело, теряют деньги в первый же день — просто из-за трех глупых ошибок.",
-          "pain": "Первая — идут ножками в налоговую и платят госпошлину, хотя при электронной подаче через банк это бесплатно. Вторая — набирают десятки лишних кодов ОКВЭД «на всякий случай», хотя выбирать нужно основной код по фактической деятельности и дополнительные только под реальные направления. Третья — открывают счет в первом попавшемся банке, не сравнив комиссии за переводы, наличные и лимиты.",
-          "solution": "",
-          "cta": "Чтобы не наступить на эти грабли, я сделал бота-помощника: он за 30 секунд подберет нормальный банк под твою нишу и выдаст шпаргалку по ОКВЭД. Забирай по ссылке в шапке.",
-          "visualNotes": []
+          "id": "browser-series-weird-web",
+          "category": "Сайты",
+          "title": "Три странных сайта, которые зачем-то существуют",
+          "voiceover": "Вот вам три странных сайта. Pointer Pointer находит фотку, где человек показывает пальцем ровно на ваш курсор. На Eel Slap можно шлёпнуть мужика угрём. А The Useless Web по одной кнопке открывает ещё один случайный бесполезный сайт.",
+          "shots": "Передвинуть курсор дважды → прокрутить движение угря → нажать Please и показать, куда попал.",
+          "links": [
+            [
+              "Pointer Pointer",
+              "https://pointerpointer.com/"
+            ],
+            [
+              "Eel Slap",
+              "https://eelslap.com/"
+            ],
+            [
+              "The Useless Web",
+              "https://theuselessweb.com/"
+            ]
+          ]
         },
         {
-          "id": 5,
-          "blockName": "Маркетплейсы",
-          "title": "Что будет, если продавать на WB и Ozon без ИП?",
-          "hook": "Хочешь закупить товар в Китае и закинуть на Wildberries или Ozon без ИП? Спойлер: тебя даже не пустят.",
-          "pain": "Как обычное физлицо ты там вообще не зарегистрируешься. Как самозанятый — можно, но только если ты сам вяжешь шапки или делаешь свечи руками. Перепродавать чужой товар самозанятым по закону запрещено. Поэтому единственный рабочий вариант — открывать ИП. И хорошая новость: сейчас банки сами бесплатно регистрируют бизнес онлайн и сразу открывают счет для селлеров.",
-          "solution": "",
-          "cta": "Какой банк сейчас дает лучшие условия именно под маркетплейсы — смотри в моем Telegram-боте, там всё разложено по полочкам. Ссылка в описании.",
-          "visualNotes": []
+          "id": "browser-series-quick-games",
+          "category": "Игры",
+          "title": "Три браузерные игры на пару минут",
+          "voiceover": "Вот три браузерные игры на пару минут. В Quick, Draw! у вас 20 секунд, чтобы что-то нарисовать, а нейросеть попробует угадать что. В Draw a Perfect Circle рисуете круг мышкой и смотрите, насколько близко получилось. А в Sandspiel можно насыпать песок, налить воду и посмотреть, что они сделают.",
+          "shots": "Реальная догадка нейросети → процент за круг → вода прорывается через стенку из песка.",
+          "links": [
+            [
+              "Quick, Draw!",
+              "https://quickdraw.withgoogle.com/"
+            ],
+            [
+              "Draw a Perfect Circle",
+              "https://neal.fun/perfect-circle/"
+            ],
+            [
+              "Sandspiel",
+              "https://sandspiel.club/"
+            ]
+          ]
         }
       ];
 
-      const STORAGE_KEY = "opt-scripts-dashboard-v2";
+      const STORAGE_KEY = "opt-scripts-browser-series-v1";
       const cards = document.getElementById("cards");
       const searchInput = document.getElementById("searchInput");
       const resultCount = document.getElementById("resultCount");
-      const topCount = document.getElementById("topCount");
       const emptyState = document.getElementById("emptyState");
       const progressValue = document.getElementById("progressValue");
       const progressFill = document.getElementById("progressFill");
@@ -1302,12 +317,15 @@
       const speedValue = document.getElementById("speedValue");
       const sidebar = document.getElementById("sidebar");
       const mobileOverlay = document.getElementById("mobileOverlay");
+      const mobileMenu = document.getElementById("mobileMenu");
 
       let activeFilter = "Все";
       const statuses = loadStatuses();
       let promptRunning = false;
       let animationFrame = 0;
       let lastFrame = 0;
+      let scrollRemainder = 0;
+      let promptTrigger;
 
       function loadStatuses() {
         try {
@@ -1336,65 +354,45 @@
       }
 
       function searchableText(script) {
-        return [
-          script.blockName,
-          script.title,
-          script.hook,
-          script.pain,
-          script.solution,
-          script.cta,
-          ...script.visualNotes
-        ]
+        return [script.category, script.title, script.voiceover, script.shots, ...script.links.flat()]
           .join(" ")
           .toLocaleLowerCase("ru");
       }
 
-      function segment(className, time, label, text) {
-        return `
-          <div class="segment segment-${className}">
-            <div class="segment-label">[${time}] ${label}</div>
-            <p>${escapeHtml(text)}</p>
-          </div>
-        `;
-      }
-
-      function cardTemplate(script, isVisible) {
+      function cardTemplate(script, index, isVisible) {
         const state = statuses[script.id] || {};
-        const notes = script.visualNotes
-          .map((note) => `<li>${escapeHtml(note)}</li>`)
+        const links = script.links
+          .map(([label, url]) => `<li><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(label)}</a></li>`)
           .join("");
-        const essenceEnd = script.id === 4 ? "0:28" : "0:25";
         return `
-          <article class="script-card ${state.edited ? "is-complete" : ""}" data-script-id="${script.id}" ${isVisible ? "" : "hidden"}>
+          <article class="script-card panel ${state.edited ? "is-complete" : ""}" data-script-id="${script.id}" ${isVisible ? "" : "hidden"}>
             <header class="card-head">
-              <span class="script-number">${String(script.id).padStart(2, "0")}</span>
-              <div class="card-title-wrap">
-                <span class="block-tag">${escapeHtml(script.blockName)}</span>
-                <h2 class="card-title">${escapeHtml(script.title)}</h2>
-              </div>
-              <div class="card-actions">
-                <label class="status-check">
-                  <input type="checkbox" data-status="shot" ${state.shot ? "checked" : ""} />
-                  Отснято
-                </label>
-                <label class="status-check">
-                  <input type="checkbox" data-status="edited" ${state.edited ? "checked" : ""} />
-                  Смонтировано
-                </label>
-                <button class="teleprompter-button" type="button" data-teleprompter="${script.id}">
-                  <span class="play-icon">▶</span> Режим телесуфлёра
-                </button>
-              </div>
+              <p class="card-meta">Выпуск ${index + 1} · ${escapeHtml(script.category)}</p>
+              <h2 class="card-title">${escapeHtml(script.title)}</h2>
             </header>
-            <div class="script-segments">
-              ${segment("hook", "0:00–0:03", "Хук", script.hook)}
-              ${segment("pain", `0:03–${essenceEnd}`, "Суть", script.pain)}
-              ${segment("cta", `${essenceEnd}–0:35`, "Призыв", script.cta)}
+            <div class="card-body">
+              <section class="voiceover">
+                <h3>Озвучка</h3>
+                <p>${escapeHtml(script.voiceover)}</p>
+              </section>
+              <section class="production-notes">
+                <h3>Кадры</h3>
+                <p>${escapeHtml(script.shots)}</p>
+                <h3>Ссылки</h3>
+                <ul class="episode-links">${links}</ul>
+              </section>
             </div>
-            <div class="visual-notes">
-              <h3>Подсказки для монтажа <span>B-roll / плашки</span></h3>
-              ${notes ? `<ul>${notes}</ul>` : '<p class="notes-empty">Монтажные подсказки не указаны.</p>'}
-            </div>
+            <footer class="card-actions">
+              <label class="status-check">
+                <input type="checkbox" data-status="shot" ${state.shot ? "checked" : ""} /> Отснято
+              </label>
+              <label class="status-check">
+                <input type="checkbox" data-status="edited" ${state.edited ? "checked" : ""} /> Смонтировано
+              </label>
+              <button class="primary-button teleprompter-button" type="button" data-teleprompter="${script.id}">
+                <span aria-hidden="true">▶</span> Телесуфлёр
+              </button>
+            </footer>
           </article>
         `;
       }
@@ -1403,31 +401,30 @@
         const query = searchInput.value.trim().toLocaleLowerCase("ru");
         let visibleCount = 0;
         cards.innerHTML = scripts
-          .map((script) => {
-            const filterMatches = activeFilter === "Все" || script.blockName === activeFilter;
+          .map((script, index) => {
+            const filterMatches = activeFilter === "Все" || script.category === activeFilter;
             const searchMatches = !query || searchableText(script).includes(query);
             const visible = filterMatches && searchMatches;
             if (visible) visibleCount += 1;
-            return cardTemplate(script, visible);
+            return cardTemplate(script, index, visible);
           })
           .join("");
 
         resultCount.textContent = `Показано ${visibleCount} из ${scripts.length}`;
-        topCount.textContent = `${visibleCount} ${visibleCount === 1 ? "сценарий" : visibleCount > 1 && visibleCount < 5 ? "сценария" : "сценариев"}`;
         emptyState.classList.toggle("visible", visibleCount === 0);
 
         cards.querySelectorAll("[data-status]").forEach((input) => {
           input.addEventListener("change", handleStatusChange);
         });
         cards.querySelectorAll("[data-teleprompter]").forEach((button) => {
-          button.addEventListener("click", () => openTeleprompter(Number(button.dataset.teleprompter)));
+          button.addEventListener("click", () => openTeleprompter(button));
         });
       }
 
       function handleStatusChange(event) {
         const input = event.currentTarget;
         const card = input.closest(".script-card");
-        const id = Number(card.dataset.scriptId);
+        const id = card.dataset.scriptId;
         statuses[id] = { ...(statuses[id] || {}), [input.dataset.status]: input.checked };
         card.classList.toggle("is-complete", Boolean(statuses[id].edited));
         saveStatuses();
@@ -1446,30 +443,31 @@
       function setFilter(filter) {
         activeFilter = filter;
         document.querySelectorAll(".filter-button").forEach((button) => {
-          button.classList.toggle("active", button.dataset.filter === filter);
+          button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
         });
         renderCards();
       }
 
-      function openTeleprompter(id) {
-        const script = scripts.find((item) => item.id === id);
+      function openTeleprompter(button) {
+        const script = scripts.find((item) => item.id === button.dataset.teleprompter);
         if (!script) return;
+        promptTrigger = button;
         pausePrompt();
-        promptTitle.textContent = `№${String(script.id).padStart(2, "0")} · ${script.title}`;
-        promptText.innerHTML = [script.hook, script.pain, script.solution, script.cta]
-          .filter(Boolean)
-          .map((text) => `<p>${escapeHtml(text)}</p>`)
-          .join("");
-        promptStage.scrollTop = 0;
+        promptTitle.textContent = script.title;
+        promptText.textContent = script.voiceover;
         teleprompter.classList.add("open");
+        document.getElementById("appShell").inert = true;
         document.body.style.overflow = "hidden";
-        document.getElementById("playPause").focus();
+        promptStage.scrollTop = 0;
+        playPause.focus();
       }
 
       function closeTeleprompter() {
         pausePrompt();
         teleprompter.classList.remove("open");
+        document.getElementById("appShell").inert = false;
         document.body.style.overflow = "";
+        promptTrigger?.focus();
       }
 
       function promptStep(timestamp) {
@@ -1477,7 +475,10 @@
         if (!lastFrame) lastFrame = timestamp;
         const delta = Math.min(timestamp - lastFrame, 64);
         lastFrame = timestamp;
-        promptStage.scrollTop += (Number(speedRange.value) * delta) / 1000;
+        scrollRemainder += (Number(speedRange.value) * delta) / 1000;
+        const pixels = Math.floor(scrollRemainder);
+        scrollRemainder -= pixels;
+        if (pixels) promptStage.scrollTop += pixels;
         const reachedEnd =
           promptStage.scrollTop + promptStage.clientHeight >= promptStage.scrollHeight - 2;
         if (reachedEnd) {
@@ -1490,6 +491,7 @@
       function startPrompt() {
         if (promptRunning) return;
         promptRunning = true;
+        scrollRemainder = 0;
         lastFrame = 0;
         playPause.textContent = "Пауза";
         animationFrame = requestAnimationFrame(promptStep);
@@ -1507,7 +509,8 @@
       }
 
       function closeMobileMenu() {
-        sidebar.classList.remove("open");
+        sidebar.classList.remove("sidebar-open");
+        mobileMenu.setAttribute("aria-expanded", "false");
         mobileOverlay.classList.remove("open");
       }
 
@@ -1525,15 +528,27 @@
       speedRange.addEventListener("input", () => {
         speedValue.textContent = speedRange.value;
       });
-      document.getElementById("mobileMenu").addEventListener("click", () => {
-        sidebar.classList.add("open");
+      mobileMenu.addEventListener("click", () => {
+        sidebar.classList.add("sidebar-open");
+        mobileMenu.setAttribute("aria-expanded", "true");
         mobileOverlay.classList.add("open");
       });
       mobileOverlay.addEventListener("click", closeMobileMenu);
+      document.getElementById("closeMenu").addEventListener("click", () => {
+        closeMobileMenu();
+        mobileMenu.focus();
+      });
+      document.getElementById("printButton").addEventListener("click", () => window.print());
       document.addEventListener("keydown", (event) => {
-        if (!teleprompter.classList.contains("open")) return;
+        if (!teleprompter.classList.contains("open")) {
+          if (event.key === "Escape" && sidebar.classList.contains("sidebar-open")) {
+            closeMobileMenu();
+            mobileMenu.focus();
+          }
+          return;
+        }
         if (event.key === "Escape") closeTeleprompter();
-        if (event.code === "Space" && event.target.tagName !== "INPUT") {
+        if (event.code === "Space" && !event.target.closest("input, button")) {
           event.preventDefault();
           togglePrompt();
         }

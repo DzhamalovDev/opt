@@ -311,13 +311,7 @@ export default function NotesApp({
     <div className="notes-page">
       <div className="notes-head">
         <div>
-          <span className="eyebrow">
-            <span className="eyebrow-line" /> ЛИЧНОЕ ПРОСТРАНСТВО
-          </span>
-          <h1>
-            Мои <em>заметки.</em>
-          </h1>
-          <p>Идеи, планы и мысли — быстро записать и легко найти.</p>
+          <h1 className="page-title">Мои заметки</h1>
         </div>
         <button type="button" className="primary-button" onClick={addNote} disabled={!ready}>
           <Plus size={18} /> Новая заметка
@@ -530,7 +524,6 @@ export default function NotesApp({
               </>
             ) : (
               <div className="notes-empty-editor">
-                <span>01 / ЗАМЕТКИ</span>
                 <h2>Место для твоих идей.</h2>
                 <p>Выбери заметку слева или создай новую. Изменения сохраняются автоматически.</p>
                 <button type="button" className="secondary-button" onClick={addNote}>
