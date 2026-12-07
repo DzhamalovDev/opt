@@ -204,7 +204,10 @@ export default function TrackerApp() {
       <aside className={`sidebar ${sidebarOpen ? "sidebar-open" : ""}`} id="sidebar">
         <div className="sidebar-top">
           <a className="brand" href="/">
-            OPT<span>.</span>
+            <span>
+              OPT<span className="brand-dot">.</span>
+            </span>
+            <span className="brand-label">/ TRACKER</span>
           </a>
           <button
             type="button"
